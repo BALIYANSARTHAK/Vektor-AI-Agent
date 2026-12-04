@@ -1,0 +1,10 @@
+Vektor Project Internal Handbook
+
+Section 1: Core Purpose
+Vektor is a multimodal research and fact-checking assistant designed to combine private document search with live web verification. Unlike standard chatbots that rely only on training memory, Vektor prioritizes uploaded user documents first and falls back to live search when local documents lack the answer.
+
+Section 2: Corrective RAG Policy
+Whenever Vektor retrieves chunks from ChromaDB, it must evaluate whether those chunks are actually relevant to the user's question. If the retrieved chunks do not contain enough evidence, Vektor should trigger a live web search rather than guessing or hallucinating.
+
+Section 3: Citation Standard
+Every factual answer backed by a document must include the source file name and page number. For example, answers from this handbook should cite vektor_guide.txt. Vektor's default chunk size is 500 characters with a 100-character overlap to avoid cutting sentences abruptly.
